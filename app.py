@@ -70,7 +70,7 @@ header[data-testid="stHeader"] {
 /* Sidebar */
 
 [data-testid="stSidebar"] {
-    background: #102A43;
+    background:  #087F5B !important;
 }
 
 /* Reduce sidebar overall padding */
@@ -83,6 +83,19 @@ header[data-testid="stHeader"] {
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"]:first-child {
     margin-top: 0rem !important;
 }
+
+/* Sidebar normal text */
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+}
+
+/* Remove unnecessary top margin from first element */
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #b8e1dd;
+    font-size: 18px !important;
+}
+
 
 /* Reduce vertical gaps between elements */
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
@@ -106,8 +119,15 @@ header[data-testid="stHeader"] {
     margin-bottom: 2px;
 }
 
+/* Navigation options */
+[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+    font-size: 19px !important;
+    font-weight: 600 !important;
+}
+
 /* Reduce divider spacing */
 [data-testid="stSidebar"] hr {
+    border-color: rgba(255,255,255,0.25);
     margin-top: 2px;
     margin-bottom: 2px;
 }
@@ -122,6 +142,15 @@ header[data-testid="stHeader"] {
 [data-testid="stSidebar"] p {
     margin-bottom: 4px;
 }
+
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #066B4B;
+    border-radius: 8px;
+}
+
+
+
 
 /* Headings */
 
@@ -202,17 +231,17 @@ header[data-testid="stHeader"] {
 }
 
 div.stFormSubmitButton > button {
-    background: #087E8B;
+    background: #066B4B;
     color: white;
     border: none;
     border-radius: 9px;
-    height: 48px;
+    height: 4px;
     font-weight: 700;
     width: 100%;
 }
 
 div.stFormSubmitButton > button:hover {
-    background: #06636D;
+    background: #087F5B;
     color: white;
 }
 
@@ -290,7 +319,7 @@ def metric_card(label, value):
     )
 
 
-def result_card(label, value, color="#102A43"):
+def result_card(label, value, color="#070707"):
 
     st.markdown(
         f"""
@@ -328,7 +357,7 @@ def make_gauge(probability):
                 "suffix": "%",
                 "font": {
                     "size": 38,
-                    "color": "#102A43"
+                    "color": "#104337"
                 }
             },
             title={
@@ -383,13 +412,13 @@ with st.sidebar:
         """
         <div style="padding:0px 5px; margin-top:-20px;">
             <div style="font-size:30px;"><span class="coolicons--heart-pulse-bulk"></span></div>
-            <div style="font-size:23px;font-weight:800;">
+            <div style="font-size:50px;font-weight:800;color:#062925;">
                 HeartCare
             </div>
-            <div style="font-size:11px;color:#B8C7D9;">
+            <div style="font-size:20px;color:#b8e1dd">
                 HEART HEALTH ANALYTICS
             </div>
-            <div style="font-size:11px;color:#B8C7D9;">
+            <div style="font-size:16px;color:#b8e1dd;">
                 This application uses Machine Learning to predict the likelihood of heart disease based on health parameters.
             </div>
         </div>
@@ -399,7 +428,7 @@ with st.sidebar:
 
     st.markdown("---")
 
-    st.subheader("Navigation")
+    # st.subheader("Navigation")
 
     selected_page = st.radio(
         "Select Page",
@@ -417,11 +446,10 @@ with st.sidebar:
     st.write("Logistic Regression")
     st.write("**Category:** Classification")
     st.write("**Purpose:** Heart Disease Prediction")
-
+    
     st.markdown("---")
 
     st.caption("Built with Python and Streamlit")
-
 
 # =====================================================
 # DASHBOARD PAGE
